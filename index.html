@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHẢO SÁT THÀNH VIÊN THAM GIA BTC DATAFLOW 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gf-theme: #673ab7;
+      --gf-theme-dark: #5e35b1;
+      --gf-bg: #f0ebf8;
+      --gf-card: #ffffff;
+      --gf-border: #dadce0;
+      --gf-text: #202124;
+      --gf-muted: #5f6368;
+      --gf-red: #d93025;
+      --gf-green: #1e8e3e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Roboto', Arial, sans-serif;
+      background-color: var(--gf-bg);
+      color: var(--gf-text);
+      font-size: 14px;
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .mode-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--gf-border);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .mode-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gf-muted);
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      color: var(--gf-theme);
+      border-bottom-color: var(--gf-theme);
+    }
+
+    .gf-wrapper {
+      max-width: 640px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+    }
+
+    .gf-banner {
+      width: 100%;
+      aspect-ratio: 4 / 1;
+      min-height: 156px;
+      border-radius: 8px;
+      border: 1px solid var(--gf-border);
+      background: linear-gradient(120deg, #1a103d 0%, #4527a0 55%, #7e57c2 100%);
+      color: #fff;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .gf-banner-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.14);
+      border: 1.5px dashed rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .gf-banner-text h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .gf-banner-text p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #ede7f6;
+    }
+    .gf-banner-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 6px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .gf-card {
+      background: var(--gf-card);
+      border: 1px solid var(--gf-border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 12px;
+    }
+    .gf-title-card {
+      border-top: 10px solid var(--gf-theme);
+      padding-top: 22px;
+      padding-bottom: 16px;
+    }
+    .gf-form-title {
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: var(--gf-text);
+    }
+    .gf-desc {
+      font-size: 14px;
+      color: var(--gf-text);
+      white-space: pre-line;
+      margin: 0;
+    }
+    .gf-divider {
+      border: none;
+      border-top: 1px solid var(--gf-border);
+      margin: 16px -24px 12px;
+    }
+    .gf-account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--gf-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .gf-account-row a {
+      color: #1a73e8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .gf-req-note {
+      color: var(--gf-red);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .gf-section-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .gf-section-banner {
+      background: var(--gf-theme);
+      color: #ffffff;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 400;
+    }
+    .gf-section-body {
+      padding: 16px 24px 20px;
+    }
+
+    .gf-q-title {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--gf-text);
+      margin: 0 0 16px;
+      display: block;
+    }
+    .gf-req {
+      color: var(--gf-red);
+      margin-left: 4px;
+    }
+    .gf-q-sub {
+      font-size: 12px;
+      color: var(--gf-muted);
+      margin: -10px 0 14px;
+    }
+
+    .gf-input-short,
+    .gf-input-long {
+      width: 50%;
+      min-width: 240px;
+      border: none;
+      border-bottom: 1px solid var(--gf-border);
+      padding: 6px 0;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--gf-text);
+      background: transparent;
+      outline: none;
+      transition: border-bottom-color 0.2s;
+    }
+    .gf-input-long {
+      width: 100%;
+      resize: vertical;
+      min-height: 36px;
+    }
+    .gf-input-short:focus,
+    .gf-input-long:focus {
+      border-bottom: 2px solid var(--gf-theme);
+      padding-bottom: 5px;
+    }
+    .gf-input-short::placeholder,
+    .gf-input-long::placeholder {
+      color: #70757a;
+    }
+
+    .gf-options {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .gf-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--gf-text);
+    }
+    .gf-option input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--gf-theme);
+      cursor: pointer;
+    }
+
+    .gf-select {
+      width: 260px;
+      max-width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--gf-border);
+      border-radius: 4px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--gf-text);
+      outline: none;
+    }
+    .gf-select:focus {
+      border-color: var(--gf-theme);
+    }
+
+    .gf-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .gf-nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .gf-btn-back {
+      background: #ffffff;
+      color: var(--gf-theme);
+      border: 1px solid var(--gf-border);
+      border-radius: 4px;
+      padding: 9px 22px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    .gf-btn-back:hover { background: #f8f9fa; }
+
+    .gf-btn-next {
+      background: var(--gf-theme);
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.16);
+    }
+    .gf-btn-next:hover { background: var(--gf-theme-dark); }
+
+    .gf-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--gf-text);
+    }
+    .gf-progress-bar {
+      width: 150px;
+      height: 10px;
+      background: #dadce0;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .gf-progress-fill {
+      height: 100%;
+      background: var(--gf-green);
+      border-radius: 5px;
+      transition: width 0.25s ease;
+    }
+
+    .gf-clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--gf-theme);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 4px;
+    }
+    .gf-clear-btn:hover { background: rgba(103, 58, 183, 0.08); }
+
+    .gf-footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--gf-muted);
+    }
+    .gf-footer-brand {
+      margin-top: 12px;
+      font-size: 20px;
+      font-weight: 500;
+      color: #5f6368;
+      opacity: 0.75;
+    }
+
+    .hidden { display: none !important; }
+
+    .guide-list {
+      padding-left: 0;
+      list-style: none;
+      margin: 12px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guide-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .guide-list input {
+      margin-top: 3px;
+      accent-color: var(--gf-theme);
+    }
+    .warn-box {
+      background: #fef7e0;
+      border-left: 4px solid #f9ab00;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 13.5px;
+      border-radius: 0 4px 4px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mode-bar">
+    <button class="mode-btn active" id="btnPreview" onclick="switchMode('preview')">Câu hỏi (Xem thử Google Form)</button>
+    <button class="mode-btn" id="btnGuide" onclick="switchMode('guide')">Hướng dẫn dựng &amp; Cài đặt</button>
+  </div>
+
+  <div class="gf-wrapper">
+    <!-- Ảnh bìa 4:1 -->
+    <div class="gf-banner">
+      <div class="gf-banner-logo">LOGO<br/>HAMIC</div>
+      <div class="gf-banner-text">
+        <h1>DATAFLOW 2026</h1>
+        <p>KHẢO SÁT THÀNH VIÊN HAMIC THAM GIA BTC</p>
+      </div>
+      <span class="gf-banner-hint">Header chuẩn: 1600 × 400 px</span>
+    </div>
+
+    <!-- ==================== CHẾ ĐỘ XEM THỬ GOOGLE FORM ==================== -->
+    <div id="previewView">
+
+      <!-- PHẦN 1: THÔNG TIN CHUNG & CHỌN VAI TRÒ -->
+      <div class="gf-step" id="step-1">
+        <div class="gf-card gf-title-card">
+          <h2 class="gf-form-title">KHẢO SÁT THÀNH VIÊN THAM GIA BTC DATAFLOW 2026</h2>
+          <p class="gf-desc">[Phần giới thiệu chương trình - BCN tự điền sau]
+
+📌 Yêu cầu: 100% thành viên CLB HAMIC điền form đăng ký để BCN nắm được nguyện vọng và phân công.
+
+📅 Timeline dự kiến DATAFLOW 2026:
+- Đăng ký &amp; Webinar (20/02/2027 - 04/03/2027): Webinar giải đáp trực tuyến ngày 28/02/2027; đóng đơn 21h00 ngày 04/03/2027.
+- Vòng 1 - Phát triển sản phẩm (05/03/2027 - 09/03/2027): Workshop trực tiếp 05/03; công bố đề bài 09h00 ngày 06/03; cập nhật tiến độ 07/03; nộp bài trước 09h00 ngày 09/03.
+- Chấm sơ khảo (09/03/2027 - 10/03/2027): Công bố 06 đội vào vòng cải tiến lúc 21h00 ngày 10/03.
+- Vòng 2 - Cải tiến sản phẩm (11/03/2027 - 13/03/2027): Tư vấn trực tuyến với mentor; nộp bản cải tiến trước 09h00 ngày 13/03; kiểm tra kỹ thuật &amp; tổng duyệt ngày 13/03.
+- Vòng Chung kết (14/03/2027): Bảo vệ trực tiếp trước BGK từ 13h30 đến 17h30 và trao giải tại chương trình.</p>
+          <hr class="gf-divider" />
+          <div class="gf-account-row">
+            <span><strong>thanhvien@hus.edu.vn</strong> &nbsp;<a href="#" onclick="return false;">Chuyển đổi tài khoản</a></span>
+            <span>Không được chia sẻ</span>
+          </div>
+          <div class="gf-req-note">* Biểu thị câu hỏi bắt buộc</div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Họ và tên <span class="gf-req">*</span></label>
+          <input class="gf-input-short" type="text" placeholder="Câu trả lời của bạn" />
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Lớp học <span class="gf-req">*</span></label>
+          <input class="gf-input-short" type="text" placeholder="Câu trả lời của bạn" />
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Bạn hiện là thành viên ban nào trong CLB HAMIC? <span class="gf-req">*</span></label>
+          <input class="gf-input-short" type="text" placeholder="Câu trả lời của bạn" />
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Bạn muốn tham gia DATAFLOW 2026 với vai trò nào? (Nguyện vọng 1) <span class="gf-req">*</span></label>
+          <div class="gf-q-sub">Form sẽ tự động chuyển sang phần câu hỏi tương ứng với lựa chọn của bạn.</div>
+          <div class="gf-options">
+            <label class="gf-option"><input type="radio" name="role" value="step-nsdn" checked /> Ban Nhân sự - Đối ngoại (NSĐN)</label>
+            <label class="gf-option"><input type="radio" name="role" value="step-tt" /> Ban Truyền thông (TT)</label>
+            <label class="gf-option"><input type="radio" name="role" value="step-sk" /> Ban Sự kiện (SK)</label>
+            <label class="gf-option"><input type="radio" name="role" value="step-thi" /> Tham gia thi (Thành viên các đội thi)</label>
+          </div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Bạn có mong muốn thêm Nguyện vọng 2 (phòng trường hợp BCN cần điều phối nhân sự giữa các ban) không?</label>
+          <div class="gf-q-sub">Bỏ qua nếu bạn đăng ký tham gia thi hoặc chỉ muốn chọn 1 ban.</div>
+          <select class="gf-select">
+            <option value="">Chọn</option>
+            <option>Không có</option>
+            <option>Ban Nhân sự - Đối ngoại (NSĐN)</option>
+            <option>Ban Truyền thông (TT)</option>
+            <option>Ban Sự kiện (SK)</option>
+          </select>
+        </div>
+
+        <div class="gf-nav">
+          <div class="gf-nav-left">
+            <button class="gf-btn-next" onclick="goFromStep1()">Tiếp</button>
+          </div>
+          <div class="gf-progress">
+            <div class="gf-progress-bar"><div class="gf-progress-fill" style="width: 33%"></div></div>
+            <span>Trang 1 / 3</span>
+          </div>
+          <button class="gf-clear-btn" onclick="resetForm()">Xóa hết câu trả lời</button>
+        </div>
+      </div>
+
+      <!-- NHÁNH A: BAN NHÂN SỰ - ĐỐI NGOẠI (NSĐN) -->
+      <div class="gf-step hidden" id="step-nsdn">
+        <div class="gf-card gf-section-card">
+          <div class="gf-section-banner">Ban Nhân sự - Đối ngoại (NSĐN)</div>
+          <div class="gf-section-body"><p class="gf-desc">Câu hỏi dành cho thành viên đăng ký Ban NSĐN (quản lý nhân sự BTC, kết nối khách mời/giám khảo/nhà tài trợ).</p></div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Bạn đã từng có kinh nghiệm làm công tác nhân sự, gửi email liên hệ diễn giả/giám khảo hoặc đối ngoại chưa? Hãy chia sẻ ngắn gọn. <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">[Tình huống 1] Bạn gửi email mời diễn giả/giám khảo cho Webinar hoặc Chung kết nhưng sau 4-5 ngày chưa thấy phản hồi. Bạn sẽ làm gì tiếp theo? <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">[Tình huống 2] Khi tiếp đón hoặc nhắn tin chăm sóc giám khảo/khách mời trong ngày Chung kết (14/03), theo bạn điều quan trọng nhất cần chú ý là gì? <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-nav">
+          <div class="gf-nav-left">
+            <button class="gf-btn-back" onclick="goTo('step-1')">Quay lại</button>
+            <button class="gf-btn-next" onclick="goTo('step-final')">Tiếp</button>
+          </div>
+          <div class="gf-progress">
+            <div class="gf-progress-bar"><div class="gf-progress-fill" style="width: 66%"></div></div>
+            <span>Trang 2 / 3</span>
+          </div>
+          <button class="gf-clear-btn" onclick="resetForm()">Xóa hết câu trả lời</button>
+        </div>
+      </div>
+
+      <!-- NHÁNH B: BAN TRUYỀN THÔNG (TT) -->
+      <div class="gf-step hidden" id="step-tt">
+        <div class="gf-card gf-section-card">
+          <div class="gf-section-banner">Ban Truyền thông (TT)</div>
+          <div class="gf-section-body"><p class="gf-desc">Câu hỏi dành cho thành viên đăng ký Ban Truyền thông (content, design, media, seeding cho DATAFLOW 2026).</p></div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Bạn muốn đảm nhận mảng nào trong Ban Truyền thông? <span class="gf-req">*</span></label>
+          <div class="gf-options">
+            <label class="gf-option"><input type="checkbox" /> Viết nội dung (Content / Copywriting)</label>
+            <label class="gf-option"><input type="checkbox" /> Thiết kế ấn phẩm (Canva / Photoshop / Illustrator / Figma)</label>
+            <label class="gf-option"><input type="checkbox" /> Chụp ảnh / Quay dựng video (Media)</label>
+            <label class="gf-option"><input type="checkbox" /> Seeding / Quản lý Fanpage</label>
+          </div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">[Tình huống 1] Nếu được giao viết 1 bài đăng (hoặc thiết kế 1 poster) kêu gọi sinh viên đăng ký thi DATAFLOW 2026 trước hạn 04/03, bạn sẽ nhấn mạnh vào điểm gì để thu hút nhất? <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">[Tình huống 2] Sau khi đăng bài lên Fanpage, bạn phát hiện bài viết bị ghi nhầm ngày/giờ Workshop hoặc hạn nộp bài. Bạn sẽ xử lý thế nào? <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-nav">
+          <div class="gf-nav-left">
+            <button class="gf-btn-back" onclick="goTo('step-1')">Quay lại</button>
+            <button class="gf-btn-next" onclick="goTo('step-final')">Tiếp</button>
+          </div>
+          <div class="gf-progress">
+            <div class="gf-progress-bar"><div class="gf-progress-fill" style="width: 66%"></div></div>
+            <span>Trang 2 / 3</span>
+          </div>
+          <button class="gf-clear-btn" onclick="resetForm()">Xóa hết câu trả lời</button>
+        </div>
+      </div>
+
+      <!-- NHÁNH C: BAN SỰ KIỆN (SK) -->
+      <div class="gf-step hidden" id="step-sk">
+        <div class="gf-card gf-section-card">
+          <div class="gf-section-banner">Ban Sự kiện (SK)</div>
+          <div class="gf-section-body"><p class="gf-desc">Câu hỏi dành cho thành viên đăng ký Ban Sự kiện (điều phối Webinar, Workshop 05/03, Tổng duyệt 13/03 và Chung kết 14/03).</p></div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Bạn đã từng tham gia chạy sự kiện, điều phối chương trình hoặc hậu cần cho CLB/lớp chưa? Hãy chia sẻ ngắn gọn. <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">[Tình huống 1] Trong ngày Chung kết (14/03), một đội thi đến trễ hoặc gặp trục trặc thiết bị ngay sát giờ thuyết trình (15 phút demo + 10 phút phản biện). Bạn sẽ hỗ trợ điều phối như thế nào? <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">[Tình huống 2] Trước ngày Workshop (05/03) 1 ngày, một bạn cùng ban bận đột xuất và nhờ bạn hỗ trợ thêm phần việc check-in/điểm danh thí sinh. Bạn sẽ sắp xếp ra sao? <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-nav">
+          <div class="gf-nav-left">
+            <button class="gf-btn-back" onclick="goTo('step-1')">Quay lại</button>
+            <button class="gf-btn-next" onclick="goTo('step-final')">Tiếp</button>
+          </div>
+          <div class="gf-progress">
+            <div class="gf-progress-bar"><div class="gf-progress-fill" style="width: 66%"></div></div>
+            <span>Trang 2 / 3</span>
+          </div>
+          <button class="gf-clear-btn" onclick="resetForm()">Xóa hết câu trả lời</button>
+        </div>
+      </div>
+
+      <!-- NHÁNH D: THAM GIA THI -->
+      <div class="gf-step hidden" id="step-thi">
+        <div class="gf-card gf-section-card">
+          <div class="gf-section-banner">Xác nhận tham gia thi DATAFLOW 2026</div>
+          <div class="gf-section-body"><p class="gf-desc">Cảm ơn bạn đã đăng ký tham gia với tư cách thí sinh! Vui lòng hoàn tất 2 câu ngắn dưới đây để BCN nắm số lượng.</p></div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Hiện tại bạn đã có đội thi chưa? <span class="gf-req">*</span></label>
+          <div class="gf-options">
+            <label class="gf-option"><input type="radio" name="team" /> Đã có đội</label>
+            <label class="gf-option"><input type="radio" name="team" /> Chưa có đội (cần tìm đồng đội)</label>
+          </div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Bạn có ghi chú hoặc câu hỏi nào gửi tới BCN không?</label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-nav">
+          <div class="gf-nav-left">
+            <button class="gf-btn-back" onclick="goTo('step-1')">Quay lại</button>
+            <button class="gf-btn-next" onclick="goTo('step-done')">Gửi</button>
+          </div>
+          <div class="gf-progress">
+            <div class="gf-progress-bar"><div class="gf-progress-fill" style="width: 100%"></div></div>
+            <span>Hoàn tất</span>
+          </div>
+          <button class="gf-clear-btn" onclick="resetForm()">Xóa hết câu trả lời</button>
+        </div>
+      </div>
+
+      <!-- PHẦN CUỐI CHO BTC: BẢN THÂN, LÀM VIỆC NHÓM & CAM KẾT TIMELINE -->
+      <div class="gf-step hidden" id="step-final">
+        <div class="gf-card gf-section-card">
+          <div class="gf-section-banner">Hiểu về bản thân, Làm việc nhóm &amp; Cam kết</div>
+          <div class="gf-section-body"><p class="gf-desc">Một vài câu hỏi cuối để BCN hiểu rõ hơn về bạn và sắp xếp vị trí phù hợp nhất trong BTC DATAFLOW 2026.</p></div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Điểm mạnh và điểm yếu lớn nhất của bạn khi làm việc nhóm là gì? Bạn đang khắc phục điểm yếu đó như thế nào? <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">[Tình huống làm việc nhóm] Trong quá trình chuẩn bị giải, nếu bạn gặp khó khăn không kịp hoàn thành deadline được giao (hoặc thấy một bạn cùng ban bị trễ việc), bạn sẽ xử lý thế nào? <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Điều gì khiến bạn muốn tham gia BTC DATAFLOW 2026 và bạn kỳ vọng sẽ học hỏi/nhận lại được gì? <span class="gf-req">*</span></label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Bạn có thể sắp xếp tham gia các mốc trực tiếp quan trọng (Workshop 05/03, Tổng duyệt 13/03, Chung kết 13h30-17h30 ngày 14/03) không? <span class="gf-req">*</span></label>
+          <div class="gf-options">
+            <label class="gf-option"><input type="radio" name="commit" /> Có, mình có thể tham gia đầy đủ</label>
+            <label class="gf-option"><input type="radio" name="commit" /> Mình bận một số mốc/khung giờ cố định (ghi rõ ở câu dưới)</label>
+          </div>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Nếu bạn có khung giờ bận cố định trong tuần (lịch học, làm thêm...), hãy ghi rõ để BCN tiện sắp xếp lịch họp và phân công</label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-card">
+          <label class="gf-q-title">Bạn có câu hỏi hoặc góp ý nào muốn nhắn gửi tới BCN không?</label>
+          <textarea class="gf-input-long" placeholder="Câu trả lời của bạn"></textarea>
+        </div>
+
+        <div class="gf-nav">
+          <div class="gf-nav-left">
+            <button class="gf-btn-back" onclick="goBackFromFinal()">Quay lại</button>
+            <button class="gf-btn-next" onclick="goTo('step-done')">Gửi</button>
+          </div>
+          <div class="gf-progress">
+            <div class="gf-progress-bar"><div class="gf-progress-fill" style="width: 100%"></div></div>
+            <span>Trang 3 / 3</span>
+          </div>
+          <button class="gf-clear-btn" onclick="resetForm()">Xóa hết câu trả lời</button>
+        </div>
+      </div>
+
+      <!-- MÀN HÌNH XÁC NHẬN -->
+      <div class="gf-step hidden" id="step-done">
+        <div class="gf-card gf-title-card">
+          <h2 class="gf-form-title">KHẢO SÁT THÀNH VIÊN THAM GIA BTC DATAFLOW 2026</h2>
+          <p class="gf-desc">Cảm ơn bạn đã hoàn thành khảo sát! Nguyện vọng của bạn đã được ghi nhận. BCN CLB HAMIC sẽ tổng hợp và thông báo danh sách phân công BTC DATAFLOW 2026 tới các thành viên trong thời gian sớm nhất.</p>
+          <div style="margin-top: 20px;">
+            <a href="#" style="color: #1a73e8; font-size: 14px;" onclick="goTo('step-1'); return false;">Gửi ý kiến phản hồi khác</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CHẾ ĐỘ HƯỚNG DẪN & CHECKLIST ==================== -->
+    <div id="guideView" class="hidden">
+      <div class="gf-card gf-title-card">
+        <h2 class="gf-form-title" style="font-size: 24px;">Hướng dẫn dựng Google Form DATAFLOW 2026</h2>
+        <ul class="guide-list">
+          <li><input type="checkbox" /> <span><strong>Giao diện:</strong> Tải ảnh bìa <strong>1600 × 400 px</strong> (Logo HAMIC + DATAFLOW 2026) và chọn font <strong>Roboto</strong>.</span></li>
+          <li><input type="checkbox" /> <span><strong>Phân nhánh ở Phần 1:</strong> Tại câu <em>"Bạn muốn tham gia DATAFLOW 2026 với vai trò nào?"</em>, bật <em>Chuyển tới phần dựa trên câu trả lời</em> ➔ nối 3 ban (NSĐN, TT, SK) tới 3 phần riêng, và nối <em>Tham gia thi</em> tới phần Xác nhận thi (rồi chọn <strong>Gửi biểu mẫu</strong>).</span></li>
+          <li><input type="checkbox" /> <span><strong>Lưu ý phân nhánh:</strong> Cuối phần NSĐN và TT nhớ chỉnh <em>"Sau phần này"</em> ➔ <strong>Chuyển tới Phần cuối (Hiểu về bản thân &amp; Cam kết)</strong> để không bị nhảy sang ban khác.</span></li>
+          <li><input type="checkbox" /> <span><strong>Lọc đơn cho BCN:</strong> Vào tab <em>Câu trả lời</em> ➔ bấm <em>Liên kết với Trang tính (Google Sheets)</em> để BCN xem và phân công trực tiếp.</span></li>
+        </ul>
+        <div class="warn-box">
+          <strong>💡 Mẹo:</strong> Vì đây là khảo sát nội bộ 100% thành viên CLB HAMIC, bạn có thể bật <em>"Giới hạn 1 lần trả lời"</em> trong Cài đặt để tránh trùng lặp đơn.
+        </div>
+      </div>
+    </div>
+
+    <div class="gf-footer">
+      <div>Không bao giờ gửi mật khẩu thông qua Google Biểu mẫu.</div>
+      <div class="gf-footer-brand">Google Biểu mẫu</div>
+    </div>
+  </div>
+
+  <script>
+    let lastBranch = 'step-nsdn';
+
+    function switchMode(mode) {
+      document.getElementById('previewView').classList.toggle('hidden', mode !== 'preview');
+      document.getElementById('guideView').classList.toggle('hidden', mode !== 'guide');
+      document.getElementById('btnPreview').classList.toggle('active', mode === 'preview');
+      document.getElementById('btnGuide').classList.toggle('active', mode === 'guide');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goTo(stepId) {
+      document.querySelectorAll('.gf-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById(stepId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goFromStep1() {
+      const checked = document.querySelector('input[name="role"]:checked');
+      lastBranch = checked ? checked.value : 'step-nsdn';
+      goTo(lastBranch);
+    }
+
+    function goBackFromFinal() {
+      goTo(lastBranch);
+    }
+
+    function resetForm() {
+      document.querySelectorAll('input[type="text"], textarea').forEach(i => i.value = '');
+      document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+      goTo('step-1');
+    }
+  </script>
+</body>
+</html>
